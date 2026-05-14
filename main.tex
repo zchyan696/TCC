@@ -1,0 +1,66 @@
+\documentclass[12pt]{tcc}
+
+% ------------- Configurações -------------
+\input{config/pacotes}
+\input{config/estilos}
+\input{config/cores}
+\input{config/comentarios}
+\input{config/comandos}
+\input{config/acronimos}
+
+% ------------- Informações principais -------------
+\newcommand\dtitle{MKOOH: Uma Plataforma de Gestão de Mídia Exterior como Modelo de Negócio Digital}
+\newcommand\dauthor{Yan Ribeiro do Nascimento e Mesquita}
+\newcommand\dadvisor{Cristiano Fuschilo}
+\newcommand\dprogram{Coordenação do Curso de Bacharelado em Sistemas de Informação}
+\newcounter{savedpretextualpage}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\dcover
+\clearpage
+
+\setcounter{page}{1}
+\dcoverback
+
+% Folhas reservadas: ficha catalográfica e aprovação da banca.
+\dblanksheet
+\dblanksheet
+\input{pre-textuais/dedicatoria}
+\input{pre-textuais/agradecimentos}
+\input{pre-textuais/epigrafe}
+\input{pre-textuais/resumo}
+\input{pre-textuais/abstract}
+
+% ------------- Sumários -------------
+\dtables
+
+% Exibe numeração arábica sem reiniciar a contagem.
+\setcounter{savedpretextualpage}{\value{page}}
+\pagenumbering{arabic}
+\setcounter{page}{\value{savedpretextualpage}}
+\justifying
+
+% ------------- Capítulos -------------
+\input{capitulos/1-Introducao}
+\input{capitulos/2-Referencial_teorico}
+\input{capitulos/3-Analise_mercado}
+\input{capitulos/4-Desenvolvimento}
+\input{capitulos/5-Modelo_negocio}
+\input{capitulos/6-Resultados}
+\input{capitulos/7-Conclusao}
+
+\newcommand{\Extrachap}[1]{\chapter*{#1}\markboth{#1}{#1}%
+\addcontentsline{toc}{chapter}{#1}}
+
+\Extrachap{Referências}
+
+\renewcommand{\bibname}{}
+
+\bibliographystyle{abntex2-alf}
+\bibliography{references}
+
+\label{bibfinalpage}
+
+\end{document}

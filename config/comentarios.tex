@@ -1,0 +1,13 @@
+\usepackage{ifthen}
+\newboolean{showcomments}
+\setboolean{showcomments}{true}
+
+\ifthenelse{\boolean{showcomments}}
+ { \newcommand{\mynote}[3]{
+      \fbox{\bfseries\sffamily\scriptsize#1}
+        {\small$\blacktriangleright$\textsf{\textcolor{#3}{{\em #2}\bf }}$\blacktriangleleft$}}}
+        { \newcommand{\mynote}[2]{}}
+
+\newcommand{\yan}[1]{\mynote{Yan}{#1}{blue}}
+\newcommand{\orientador}[1]{\mynote{Orientador}{#1}{red}}
+\newcommand{\revisar}[1]{\mynote{Revisar}{#1}{orange}}
